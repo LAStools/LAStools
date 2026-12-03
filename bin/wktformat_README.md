@@ -30,7 +30,7 @@ formats the input string as argument. Result is
 -flat        : output as flat WKT (1 line)  
 -indent [n]  : indent each output level by [n] spaces  
 
-if only one argument is given this is assumed as input string or input file (ending .txt or .wkt)
+all arguments other than the above are concatenated and used as wkt input string or as filename (if ending with .txt or .wkt)
 
 ## licensing
 

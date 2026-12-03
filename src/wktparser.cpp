@@ -165,6 +165,7 @@ void WktParser::SetWkt(const std::string wktin) {
       // start string parser
       inStr = true;
       inEscape = false;
+      token += c;
     } else {
       token += c;
     }
@@ -194,6 +195,7 @@ std::string WktParser::WktFormat(bool flat, const short indent, const short inde
         token += c;
       } else {
         // string close
+        token += c;
         inEscape = false;
         inStr = false;
       }
@@ -216,6 +218,7 @@ std::string WktParser::WktFormat(bool flat, const short indent, const short inde
       // start string parser
       inStr = true;
       inEscape = false;
+      token += c;
     } else {
       token += c;
     }
