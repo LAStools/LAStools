@@ -326,13 +326,13 @@ bool LASzip::check_items(const U16 num_items, const LASitem* items, const U16 po
   if (num_items == 0) return return_error("number of items cannot be zero");
   if (items == 0) return return_error("items pointer cannot be NULL");
   U16 i;
-  U16 size = 0;
+  U32 size = 0;
   for (i = 0; i < num_items; i++)
   {
     if (!check_item(&items[i])) return false;
     size += items[i].size;
   }
-  if (point_size && (point_size != size))
+  if ((point_size && (point_size != size)) || (size > U16_MAX))
   {
     CHAR temp[66];
     snprintf(temp, sizeof(temp), "point has size of %d but items only add up to %d bytes", point_size, size);

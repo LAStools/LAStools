@@ -87,8 +87,10 @@ private:
   U32 tabled_chunks;
   I64* chunk_starts;
   U64* chunk_totals;
+  I64 stream_end;
   BOOL init_dec();
   BOOL read_chunk_table();
+  I64 get_chunk_end();
   U32 search_chunk_table(const U64 index, const U32 lower, const U32 upper);
   // used for selective decompression (new LAS 1.4 point types only)
   U32 decompress_selective;

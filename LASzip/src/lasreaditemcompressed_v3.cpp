@@ -407,6 +407,13 @@ BOOL LASreadItemCompressed_POINT14_v3::chunk_sizes()
   return TRUE;
 }
 
+U64 LASreadItemCompressed_POINT14_v3::chunk_bytes() const
+{
+  /* bytes of all layers, requested or not, as read by chunk_sizes() */
+
+  return (U64)num_bytes_channel_returns_XY + num_bytes_Z + num_bytes_classification + num_bytes_flags + num_bytes_intensity + num_bytes_scan_angle + num_bytes_user_data + num_bytes_point_source + num_bytes_gps_time;
+}
+
 BOOL LASreadItemCompressed_POINT14_v3::init(const U8* item, U32& context)
 {
   /* for layered compression 'dec' only hands over the stream */
@@ -1241,6 +1248,13 @@ BOOL LASreadItemCompressed_RGB14_v3::chunk_sizes()
   return TRUE;
 }
 
+U64 LASreadItemCompressed_RGB14_v3::chunk_bytes() const
+{
+  /* bytes of all layers, requested or not, as read by chunk_sizes() */
+
+  return num_bytes_RGB;
+}
+
 BOOL LASreadItemCompressed_RGB14_v3::init(const U8* item, U32& context)
 {
   /* for layered compression 'dec' only hands over the stream */
@@ -1590,6 +1604,13 @@ BOOL LASreadItemCompressed_RGBNIR14_v3::chunk_sizes()
   instream->get32bitsLE(((U8*)&num_bytes_NIR));
 
   return TRUE;
+}
+
+U64 LASreadItemCompressed_RGBNIR14_v3::chunk_bytes() const
+{
+  /* bytes of all layers, requested or not, as read by chunk_sizes() */
+
+  return (U64)num_bytes_RGB + num_bytes_NIR;
 }
 
 BOOL LASreadItemCompressed_RGBNIR14_v3::init(const U8* item, U32& context)
@@ -1987,6 +2008,13 @@ BOOL LASreadItemCompressed_WAVEPACKET14_v3::chunk_sizes()
   return TRUE;
 }
 
+U64 LASreadItemCompressed_WAVEPACKET14_v3::chunk_bytes() const
+{
+  /* bytes of all layers, requested or not, as read by chunk_sizes() */
+
+  return num_bytes_wavepacket;
+}
+
 BOOL LASreadItemCompressed_WAVEPACKET14_v3::init(const U8* item, U32& context)
 {
   /* for layered compression 'dec' only hands over the stream */
@@ -2299,6 +2327,21 @@ BOOL LASreadItemCompressed_BYTE14_v3::chunk_sizes()
   }
 
   return TRUE;
+}
+
+U64 LASreadItemCompressed_BYTE14_v3::chunk_bytes() const
+{
+  U32 i;
+  U64 num_bytes = 0;
+
+  /* bytes of all layers, requested or not, as read by chunk_sizes() */
+
+  for (i = 0; i < number; i++)
+  {
+    num_bytes += num_bytes_Bytes[i];
+  }
+
+  return num_bytes;
 }
 
 BOOL LASreadItemCompressed_BYTE14_v3::init(const U8* item, U32& context)
