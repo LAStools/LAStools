@@ -299,9 +299,10 @@ class LASLIB_DLL LASpoint {
     }
 
     // create point's item pointers
-    point = new U8*[num_items];
+    point = new U8*[num_items]();
 #pragma warning(push)
 #pragma warning(disable : 26819)
+    BOOL has_byte_item = false;
     U16 i;
     for (i = 0; i < num_items; i++) {
       total_point_size += items[i].size;
@@ -333,10 +334,15 @@ class LASLIB_DLL LASpoint {
           break;
         case LASitem::BYTE:
         case LASitem::BYTE14:
+          if (has_byte_item) {
+              clean();
+              return FALSE;
+          }
           extra_bytes_number = items[i].size;
           extra_bytes = new U8[extra_bytes_number];
           memset(extra_bytes, 0, extra_bytes_number);
           this->point[i] = extra_bytes;
+          has_byte_item = true;
           break;
         default:
           clean();
@@ -356,9 +362,9 @@ class LASLIB_DLL LASpoint {
     // create item description
     this->num_items = num_items;
     if (this->items) delete[] this->items;
-    this->items = new LASitem[num_items];
+    this->items = new LASitem[num_items]();
     if (this->point) delete[] this->point;
-    this->point = new U8*[num_items];
+    this->point = new U8*[num_items]();
 #pragma warning(push)
 #pragma warning(disable : 26819)
     BOOL has_byte_item = false;
@@ -394,7 +400,8 @@ class LASLIB_DLL LASpoint {
         case LASitem::BYTE:
         case LASitem::BYTE14:
           if (has_byte_item) {
-            return false;
+             clean();
+             return FALSE;
           }
           extra_bytes_number = items[i].size;
           extra_bytes = new U8[extra_bytes_number];
@@ -403,6 +410,7 @@ class LASLIB_DLL LASpoint {
           has_byte_item = true;
           break;
         default:
+          clean();
           return FALSE;
       }
     }

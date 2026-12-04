@@ -69,6 +69,7 @@ class LASreadItemCompressed : public LASreadItem
 public:
   virtual BOOL chunk_sizes() { return FALSE; };
   virtual BOOL init(const U8* item, U32& context)=0;
+  virtual U64 chunk_bytes() const { return 0; };
 
   virtual ~LASreadItemCompressed(){};
 };
