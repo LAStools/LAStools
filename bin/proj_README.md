@@ -147,6 +147,8 @@ We recommend only using this option if the PROJ lib is not found automatically v
 
   Which is a PROJ-specific environment variable and specifies the directory to PROJ data.
 
+To find the directories where PROJ searches for data files and transformation grids, use 'projinfo --searchpaths'. For instructions on finding and installing missing grids and selecting specific coordinate transformations, see [Selecting a specific coordinate operation](#selecting-a-specific-coordinate-operation).
+
 To use these custom directories, set the environment variables via command line (cmd) as shown in the following example:
 
 - **Windows**:
@@ -256,6 +258,52 @@ PROJ library to avoid compatibility issues.
 For more information and detailed instructions about the 
 installation, refer to the official PROJ installation page
   https://proj.org/install.html
+
+
+## selecting a specific coordinate operation
+
+When transforming coordinates using source and target EPSG codes, PROJ automatically selects a suitable coordinate operation based on several factors, including the reported accuracy, geographic area of use, and availability of transformation grids.
+
+If a specific transformation is required, 'las2las' allows you to explicitly provide a complete PROJ pipeline using '-proj_string' instead of relying on automatic operation selection.
+
+### finding available coordinate operations
+
+Use 'projinfo', a command line utility included with PROJ, typically located in the installation's 'bin' directory.
+
+For example, to find available transformations from EPSG:`<source_epsg>` to EPSG:`<target_epsg>`, including operations requiring missing grids:
+
+    projinfo -s EPSG:<source_epsg> -t EPSG:<target_epsg> -o PROJ --spatial-test intersects --grid-check none
+
+To list only transformations whose required grids are locally available:
+
+    projinfo -s EPSG:<source_epsg> -t EPSG:<target_epsg> -o PROJ --spatial-test intersects --grid-check discard_missing
+
+Replace `<source_epsg>` and `<target_epsg>` with the corresponding EPSG codes.
+
+### finding and installing transformation grids
+
+Some coordinate operations require additional grid files. The required filenames are shown in the PROJ pipeline, for example:
+
+    +step +proj=hgridshift +grids=<grid_filename.tif>
+
+Missing grids can be downloaded from the official [PROJ CDN](https://cdn.proj.org/).
+
+To find the directories where PROJ searches for grid files, run:
+
+    projinfo --searchpaths
+
+Download the required grid and place it in one of the PROJ data directories. Alternatively, configure a custom directory using the 'PROJ_DATA' environment variable, as described above.  
+Make sure that 'las2las' uses the same PROJ data directory where the required grids are installed.
+
+### applying a specific transformation with las2las
+
+To explicitly apply a selected coordinate operation, pass its complete PROJ pipeline to '-proj_string':
+
+    las2las64 -i input.laz -o output.laz -proj_string "<complete PROJ pipeline>" -offset_adjust
+
+Replace `<complete PROJ pipeline>` with the full pipeline returned by 'projinfo', passing it as a single quoted string.  
+This explicitly applies the specified transformation instead of letting PROJ automatically select one.
+
 
 
 ## licensing
