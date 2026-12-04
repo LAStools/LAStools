@@ -249,7 +249,7 @@ class LasTool_txt2las : public LasTool {
         {
           laserror("cannot understand argument '%s' of '%s'", argv[i], argv[i - 1]);
         }
-        if (point_type < 0 || point_type > 8 || point_type == 4 || point_type == 5)
+        if (point_type < 0 || point_type > 8 || point_type == 4 || point_type == 5) // wdp formats not supported in txt
         {
           laserror("point type %d not supported", point_type);
         }

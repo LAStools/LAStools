@@ -123,6 +123,7 @@ BOOL LASreaderTXT::open(FILE* file, const CHAR* file_name, U8 point_type, const 
     fseek_las(file, 0, SEEK_SET);
     if (has_column_description && auto_parse_string == 0)
     {
+      laserror("no column description and not parsing number of cols");
       return FALSE;
     }
     if (has_column_description && strcmp(this->parse_string, auto_parse_string) != 0)
@@ -138,7 +139,10 @@ BOOL LASreaderTXT::open(FILE* file, const CHAR* file_name, U8 point_type, const 
     has_column_description = parse_column_description(&this->parse_string);
     fseek_las(file, 0, SEEK_SET);
     // Column description found but nothing parsed.
-    if (has_column_description && this->parse_string == 0) return FALSE;
+    if (has_column_description && this->parse_string == 0) {
+      laserror("no column description and no parse string given");
+      return FALSE;
+    }
   }
 
   // Parse the special extended string flags into non ascii char
@@ -203,6 +207,7 @@ BOOL LASreaderTXT::open(FILE* file, const CHAR* file_name, U8 point_type, const 
       header.point_data_record_length = 38;
       break;
     default:
+      laserror("point data record type [%u] not supported for text input", point_type);
       return FALSE;
     }
     header.point_data_format = point_type;
@@ -1986,7 +1991,7 @@ BOOL LASreaderTXT::parse(const char* parse_string)
     }
     else if (p[0] == 'a') // we expect the scan angle
     {
-      if (parse_item_f(&temp_f, -128.0f, 127.0f, "scan angle",
+      if (parse_item_f(&temp_f, -180.0f, 180.0f, "scan angle",
         [&]() {
           if (translate_scan_angle != 0.0f) temp_f = temp_f + translate_scan_angle;
           if (scale_scan_angle != 1.0f) temp_f = temp_f * scale_scan_angle;
