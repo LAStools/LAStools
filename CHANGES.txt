@@ -1,8 +1,12 @@
 ﻿Note: Unless explicitly stated otherwise, all changes affect only the 64-bit versions
 
-01 December 2026 -- NEW: las2dem_new 'grid_center' option
+07 December 2026 -- NEW: las2dem_new 'grid_center' option
+07 December 2026 -- fix: las2dem_new '-creeks' option
+05 December 2026 -- fix: txt2las scan angle range; error handling update
+03 December 2026 -- fix: lasz: Additional file validations and memory checks
 01 December 2026 -- NEW: wktformat supports input strings in multiple parts like "wktformat PROJCS["ETRS89/UTM 30N", GEOGCS["ETRS89 ..."
 01 December 2026 -- fix: wktformat dont supress " in formated output
+01 December 2026 -- fix: las2dem_new: rounding wiggling bug in rasterizer
 12 November 2026 -- NEW: dem intensity output option "-intensity_8bit" to scale 16bit input to (0-255)
 29 October 2026 -- fix: PROJ integration is more flexible in terms of used grids. Use -vv to check.
 21 October 2026 -- NEW: add warning for potential 32 bit LAX index limitations during spatial queries
